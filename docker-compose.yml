@@ -1,0 +1,99 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-tarifa}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tarifa_social_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-tarifa_social}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 5s
+
+  bootstrap:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-tarifa}:${POSTGRES_PASSWORD:-tarifa_social_dev}@db:5432/${POSTGRES_DB:-tarifa_social}
+      UF_ALVO: PE
+      SERVICO_PADRAO: agua
+    volumes:
+      - ./seeds:/app/seeds
+      - ./api/sql:/app/api/sql:ro
+      - ./pipeline:/app/pipeline:ro
+      - ./api:/app/api:ro
+    command: python -m pipeline.bootstrap
+    restart: "no"
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+      bootstrap:
+        condition: service_completed_successfully
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-tarifa}:${POSTGRES_PASSWORD:-tarifa_social_dev}@db:5432/${POSTGRES_DB:-tarifa_social}
+      CORS_ORIGINS: '["http://localhost:${WEB_PORT:-3000}"]'
+      SERVICO_PADRAO: agua
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - ./api:/app/api:ro
+      - ./pipeline:/app/pipeline:ro
+    command: >
+      uvicorn api.main:app
+      --host 0.0.0.0
+      --port 8000
+      --reload
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+  ingest:
+    build: .
+    profiles: ["tools"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-tarifa}:${POSTGRES_PASSWORD:-tarifa_social_dev}@db:5432/${POSTGRES_DB:-tarifa_social}
+      UF_ALVO: PE
+      SERVICO_PADRAO: agua
+    volumes:
+      - ./data/input:/data/input:ro
+      - ./seeds:/app/seeds:ro
+      - ./api/sql:/app/api/sql:ro
+    entrypoint: ["python", "-m", "pipeline.cli", "ingest"]
+    restart: "no"
+
+  # --- Frontend (descomente quando o Next.js existir em ./web) ---
+  # web:
+  #   build:
+  #     context: ./web
+  #     dockerfile: Dockerfile
+  #   profiles: ["web"]
+  #   depends_on:
+  #     api:
+  #       condition: service_healthy
+  #   environment:
+  #     NEXT_PUBLIC_API_URL: http://api:8000
+  #   ports:
+  #     - "${WEB_PORT:-3000}:3000"
+  #   restart: unless-stopped
+
+volumes:
+  postgres_data:

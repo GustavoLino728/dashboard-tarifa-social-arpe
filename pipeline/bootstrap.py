@@ -12,6 +12,7 @@ from .seed import seed_all
 # para que bancos já existentes convirjam sem precisar de Alembic (por enquanto).
 _ENSURE_COLUMNS: list[tuple[str, str, str, str | None]] = [
     ("municipio", "concessionaria_agua_id", "SMALLINT", "concessionaria(id)"),
+    ("log_ingestao", "descricao", "VARCHAR(255)", None),
 ]
 
 

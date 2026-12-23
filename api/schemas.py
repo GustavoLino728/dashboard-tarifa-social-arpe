@@ -61,7 +61,7 @@ class PontoEvolucao(BaseModel):
 
 
 class VisaoGeralResponse(BaseModel):
-    competencia: str
+    competencias: list[str]
     filtros: dict
     kpis: Kpis
     municipios: list[MunicipioResumo]
@@ -69,7 +69,6 @@ class VisaoGeralResponse(BaseModel):
     ranking_concessionarias: list[RankingConcessionaria]
     evolucao: list[PontoEvolucao]
     top_lacuna: list[MunicipioResumo]
-
 
 class PontoHistorico(BaseModel):
     competencia: str
@@ -143,12 +142,15 @@ class IngestaoLogResumo(BaseModel):
     id: int
     tipo_fato: str
     fonte_arquivo: str
+    descricao: str | None = None
     linhas_lidas: int
     linhas_carregadas: int
     linhas_rejeitadas: int
     status: str
     mensagem_erro: str | None = None
     finalizado_em: datetime | None = None
+    ano: int | None = None
+    mes: int | None = None
 
 
 class IngestaoLogDetalhe(IngestaoLogResumo):

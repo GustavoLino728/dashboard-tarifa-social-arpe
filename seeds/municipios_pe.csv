@@ -1,14 +1,14 @@
 codigo_ibge,nome,nome_normalizado,latitude,longitude,concessionaria_agua
 2600054,Abreu e Lima,ABREU E LIMA,,,AQUA Pernambuco
 2600104,Afogados da Ingazeira,AFOGADOS DA INGAZEIRA,,,AQUA Pernambuco
-2600203,Afrânio,AFRANIO,,,AQUA Pernambuco
+2600203,Afrânio,AFRANIO,,,VITA Sertão
 2600302,Agrestina,AGRESTINA,,,AQUA Pernambuco
 2600609,Alagoinha,ALAGOINHA,,,AQUA Pernambuco
 2600708,Aliança,ALIANCA,,,AQUA Pernambuco
 2600807,Altinho,ALTINHO,,,AQUA Pernambuco
 2600906,Amaraji,AMARAJI,,,Sem concessionária
 2601003,Angelim,ANGELIM,,,AQUA Pernambuco
-2601102,Araripina,ARARIPINA,,,AQUA Pernambuco
+2601102,Araripina,ARARIPINA,,,VITA Sertão
 2601052,Araçoiaba,ARACOIABA,,,AQUA Pernambuco
 2601201,Arcoverde,ARCOVERDE,,,AQUA Pernambuco
 2601300,Barra de Guabiraba,BARRA DE GUABIRABA,,,AQUA Pernambuco
@@ -18,7 +18,7 @@ codigo_ibge,nome,nome_normalizado,latitude,longitude,concessionaria_agua
 2601607,Belém do São Francisco,BELEM DO SAO FRANCISCO,,,AQUA Pernambuco
 2601805,Betânia,BETANIA,,,AQUA Pernambuco
 2601904,Bezerros,BEZERROS,,,AQUA Pernambuco
-2602001,Bodocó,BODOCO,,,AQUA Pernambuco
+2602001,Bodocó,BODOCO,,,VITA Sertão
 2602100,Bom Conselho,BOM CONSELHO,,,AQUA Pernambuco
 2602209,Bom Jardim,BOM JARDIM,,,AQUA Pernambuco
 2602308,Bonito,BONITO,,,AQUA Pernambuco
@@ -28,7 +28,7 @@ codigo_ibge,nome,nome_normalizado,latitude,longitude,concessionaria_agua
 2602704,Buenos Aires,BUENOS AIRES,,,AQUA Pernambuco
 2602803,Buíque,BUIQUE,,,AQUA Pernambuco
 2602902,Cabo de Santo Agostinho,CABO DE SANTO AGOSTINHO,,,AQUA Pernambuco
-2603009,Cabrobó,CABROBO,,,AQUA Pernambuco
+2603009,Cabrobó,CABROBO,,,VITA Sertão
 2603108,Cachoeirinha,CACHOEIRINHA,,,AQUA Pernambuco
 2603207,Caetés,CAETES,,,AQUA Pernambuco
 2603405,Calumbi,CALUMBI,,,AQUA Pernambuco
@@ -44,7 +44,7 @@ codigo_ibge,nome,nome_normalizado,latitude,longitude,concessionaria_agua
 2604106,Caruaru,CARUARU,,,AQUA Pernambuco
 2604155,Casinhas,CASINHAS,,,AQUA Pernambuco
 2604205,Catende,CATENDE,,,Sem concessionária
-2604304,Cedro,CEDRO,,,AQUA Pernambuco
+2604304,Cedro,CEDRO,,,VITA Sertão
 2604502,Chã Grande,CHA GRANDE,,,AQUA Pernambuco
 2604403,Chã de Alegria,CHA DE ALEGRIA,,,AQUA Pernambuco
 2604601,Condado,CONDADO,,,AQUA Pernambuco
@@ -53,9 +53,9 @@ codigo_ibge,nome,nome_normalizado,latitude,longitude,concessionaria_agua
 2604908,Cumaru,CUMARU,,,AQUA Pernambuco
 2605004,Cupira,CUPIRA,,,AQUA Pernambuco
 2605103,Custódia,CUSTODIA,,,AQUA Pernambuco
-2605152,Dormentes,DORMENTES,,,AQUA Pernambuco
+2605152,Dormentes,DORMENTES,,,VITA Sertão
 2605202,Escada,ESCADA,,,AQUA Pernambuco
-2605301,Exu,EXU,,,AQUA Pernambuco
+2605301,Exu,EXU,,,VITA Sertão
 2605400,Feira Nova,FEIRA NOVA,,,AQUA Pernambuco
 2605459,Fernando de Noronha,FERNANDO DE NORONHA,,,AQUA Pernambuco
 2605509,Ferreiros,FERREIROS,,,AQUA Pernambuco
@@ -66,7 +66,7 @@ codigo_ibge,nome,nome_normalizado,latitude,longitude,concessionaria_agua
 2606002,Garanhuns,GARANHUNS,,,AQUA Pernambuco
 2606101,Glória do Goitá,GLORIA DO GOITA,,,AQUA Pernambuco
 2606200,Goiana,GOIANA,,,AQUA Pernambuco
-2606309,Granito,GRANITO,,,AQUA Pernambuco
+2606309,Granito,GRANITO,,,VITA Sertão
 2606408,Gravatá,GRAVATA,,,AQUA Pernambuco
 2606507,Iati,IATI,,,Sem concessionária
 2606606,Ibimirim,IBIMIRIM,,,AQUA Pernambuco
@@ -77,7 +77,7 @@ codigo_ibge,nome,nome_normalizado,latitude,longitude,concessionaria_agua
 2607000,Inajá,INAJA,,,Sem concessionária
 2607109,Ingazeira,INGAZEIRA,,,AQUA Pernambuco
 2607208,Ipojuca,IPOJUCA,,,AQUA Pernambuco
-2607307,Ipubi,IPUBI,,,AQUA Pernambuco
+2607307,Ipubi,IPUBI,,,VITA Sertão
 2607406,Itacuruba,ITACURUBA,,,AQUA Pernambuco
 2607653,Itambé,ITAMBE,,,AQUA Pernambuco
 2607703,Itapetim,ITAPETIM,,,AQUA Pernambuco
@@ -93,7 +93,7 @@ codigo_ibge,nome,nome_normalizado,latitude,longitude,concessionaria_agua
 2608255,Jucati,JUCATI,,,AQUA Pernambuco
 2608305,Jupi,JUPI,,,AQUA Pernambuco
 2608404,Jurema,JUREMA,,,AQUA Pernambuco
-2608750,Lagoa Grande,LAGOA GRANDE,,,AQUA Pernambuco
+2608750,Lagoa Grande,LAGOA GRANDE,,,VITA Sertão
 2608503,Lagoa de Itaenga,LAGOA DE ITAENGA,,,AQUA Pernambuco
 2608453,Lagoa do Carro,LAGOA DO CARRO,,,AQUA Pernambuco
 2608602,Lagoa do Ouro,LAGOA DO OURO,,,AQUA Pernambuco
@@ -104,14 +104,14 @@ codigo_ibge,nome,nome_normalizado,latitude,longitude,concessionaria_agua
 2609105,Machados,MACHADOS,,,AQUA Pernambuco
 2609154,Manari,MANARI,,,AQUA Pernambuco
 2609204,Maraial,MARAIAL,,,AQUA Pernambuco
-2609303,Mirandiba,MIRANDIBA,,,AQUA Pernambuco
-2614303,Moreilândia,MOREILANDIA,,,AQUA Pernambuco
+2609303,Mirandiba,MIRANDIBA,,,VITA Sertão
+2614303,Moreilândia,MOREILANDIA,,,VITA Sertão
 2609402,Moreno,MORENO,,,AQUA Pernambuco
 2609501,Nazaré da Mata,NAZARE DA MATA,,,AQUA Pernambuco
 2609600,Olinda,OLINDA,,,AQUA Pernambuco
 2609709,Orobó,OROBO,,,AQUA Pernambuco
-2609808,Orocó,OROCO,,,AQUA Pernambuco
-2609907,Ouricuri,OURICURI,,,AQUA Pernambuco
+2609808,Orocó,OROCO,,,VITA Sertão
+2609907,Ouricuri,OURICURI,,,VITA Sertão
 2610004,Palmares,PALMARES,,,Sem concessionária
 2610103,Palmeirina,PALMEIRINA,,,AQUA Pernambuco
 2610202,Panelas,PANELAS,,,AQUA Pernambuco
@@ -122,7 +122,7 @@ codigo_ibge,nome,nome_normalizado,latitude,longitude,concessionaria_agua
 2610707,Paulista,PAULISTA,,,AQUA Pernambuco
 2610806,Pedra,PEDRA,,,AQUA Pernambuco
 2610905,Pesqueira,PESQUEIRA,,,AQUA Pernambuco
-2611101,Petrolina,PETROLINA,,,AQUA Pernambuco
+2611101,Petrolina,PETROLINA,,,VITA Sertão
 2611002,Petrolândia,PETROLANDIA,,,AQUA Pernambuco
 2611309,Pombos,POMBOS,,,AQUA Pernambuco
 2611200,Poção,POCAO,,,AQUA Pernambuco
@@ -135,25 +135,25 @@ codigo_ibge,nome,nome_normalizado,latitude,longitude,concessionaria_agua
 2611903,Rio Formoso,RIO FORMOSO,,,AQUA Pernambuco
 2612000,Sairé,SAIRE,,,AQUA Pernambuco
 2612109,Salgadinho,SALGADINHO,,,AQUA Pernambuco
-2612208,Salgueiro,SALGUEIRO,,,AQUA Pernambuco
+2612208,Salgueiro,SALGUEIRO,,,VITA Sertão
 2612307,Saloá,SALOA,,,AQUA Pernambuco
 2612406,Sanharó,SANHARO,,,AQUA Pernambuco
-2612455,Santa Cruz,SANTA CRUZ,,,AQUA Pernambuco
+2612455,Santa Cruz,SANTA CRUZ,,,VITA Sertão
 2612471,Santa Cruz da Baixa Verde,SANTA CRUZ DA BAIXA VERDE,,,AQUA Pernambuco
 2612505,Santa Cruz do Capibaribe,SANTA CRUZ DO CAPIBARIBE,,,AQUA Pernambuco
-2612554,Santa Filomena,SANTA FILOMENA,,,AQUA Pernambuco
-2612604,Santa Maria da Boa Vista,SANTA MARIA DA BOA VISTA,,,AQUA Pernambuco
+2612554,Santa Filomena,SANTA FILOMENA,,,VITA Sertão
+2612604,Santa Maria da Boa Vista,SANTA MARIA DA BOA VISTA,,,VITA Sertão
 2612703,Santa Maria do Cambucá,SANTA MARIA DO CAMBUCA,,,AQUA Pernambuco
 2612802,Santa Terezinha,SANTA TEREZINHA,,,AQUA Pernambuco
 2613909,Serra Talhada,SERRA TALHADA,,,AQUA Pernambuco
-2614006,Serrita,SERRITA,,,AQUA Pernambuco
+2614006,Serrita,SERRITA,,,VITA Sertão
 2614105,Sertânia,SERTANIA,,,AQUA Pernambuco
 2614204,Sirinhaém,SIRINHAEM,,,AQUA Pernambuco
 2614402,Solidão,SOLIDAO,,,AQUA Pernambuco
 2614501,Surubim,SURUBIM,,,AQUA Pernambuco
 2612901,São Benedito do Sul,SAO BENEDITO DO SUL,,,AQUA Pernambuco
 2613008,São Bento do Una,SAO BENTO DO UNA,,,AQUA Pernambuco
-2613107,São Caitano,SAO CAITANO,,,AQUA Pernambuco
+2613107,São Caetano,SAO CAETANO,,,AQUA Pernambuco
 2613305,São Joaquim do Monte,SAO JOAQUIM DO MONTE,,,AQUA Pernambuco
 2613404,São José da Coroa Grande,SAO JOSE DA COROA GRANDE,,,AQUA Pernambuco
 2613503,São José do Belmonte,SAO JOSE DO BELMONTE,,,AQUA Pernambuco
@@ -167,16 +167,16 @@ codigo_ibge,nome,nome_normalizado,latitude,longitude,concessionaria_agua
 2614857,Tamandaré,TAMANDARE,,,AQUA Pernambuco
 2615003,Taquaritinga do Norte,TAQUARITINGA DO NORTE,,,AQUA Pernambuco
 2615102,Terezinha,TEREZINHA,,,AQUA Pernambuco
-2615201,Terra Nova,TERRA NOVA,,,AQUA Pernambuco
+2615201,Terra Nova,TERRA NOVA,,,VITA Sertão
 2615300,Timbaúba,TIMBAUBA,,,AQUA Pernambuco
 2615409,Toritama,TORITAMA,,,AQUA Pernambuco
 2615508,Tracunhaém,TRACUNHAEM,,,AQUA Pernambuco
 2615607,Trindade,TRINDADE,,,AQUA Pernambuco
-2615706,Triunfo,TRIUNFO,,,AQUA Pernambuco
+2615706,Triunfo,TRIUNFO,,,VITA Sertão
 2615805,Tupanatinga,TUPANATINGA,,,AQUA Pernambuco
 2615904,Tuparetama,TUPARETAMA,,,AQUA Pernambuco
 2616001,Venturosa,VENTUROSA,,,AQUA Pernambuco
-2616100,Verdejante,VERDEJANTE,,,AQUA Pernambuco
+2616100,Verdejante,VERDEJANTE,,,VITA Sertão
 2616183,Vertente do Lério,VERTENTE DO LERIO,,,AQUA Pernambuco
 2616209,Vertentes,VERTENTES,,,AQUA Pernambuco
 2616308,Vicência,VICENCIA,,,AQUA Pernambuco

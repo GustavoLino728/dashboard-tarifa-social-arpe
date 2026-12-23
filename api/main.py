@@ -10,6 +10,11 @@ app = FastAPI(
     description="API analítica para acompanhamento da Tarifa Social de Água em Pernambuco.",
 )
 
+if not settings.cors_origins:
+    raise RuntimeError(
+        "CORS_ORIGINS não configurado. Defina em .env ou no docker-compose.yml."
+    )
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,

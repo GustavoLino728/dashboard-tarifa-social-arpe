@@ -1,8 +1,7 @@
-# api/routers/tarifa_social.py
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
-from ..deps import get_session, parse_competencia
+from ..deps import get_session
 from ..schemas import HistoricoMunicipioResponse, VisaoGeralResponse
 from ..services import TarifaSocialService
 
@@ -11,17 +10,25 @@ router = APIRouter(prefix="/tarifa-social", tags=["tarifa-social"])
 
 @router.get("/visao-geral", response_model=VisaoGeralResponse)
 def visao_geral(
-    comp: tuple[int, int] = Depends(parse_competencia),
+    competencias: list[str] = Query(
+        default_factory=list,
+        description="Repetível. Aceita 'YYYY' (ano inteiro) ou 'YYYY-MM'. Vazio = todos.",
+    ),
     concessionaria_id: int | None = Query(None),
-    municipio: str | None = Query(None, description="Código IBGE (7 dígitos)"),
+    municipios: list[str] = Query(
+        default_factory=list,
+        description="Repetível. Códigos IBGE (7 dígitos). Vazio = todos.",
+    ),
     min_residencias: int = Query(0, ge=0),
     servico: str = Query("agua"),
     s: Session = Depends(get_session),
 ):
-    ano, mes = comp
     return TarifaSocialService(s).visao_geral(
-        ano=ano, mes=mes, servico=servico,
-        conc_id=concessionaria_id, mun_ibge=municipio, min_res=min_residencias,
+        competencias=competencias,
+        servico=servico,
+        conc_id=concessionaria_id,
+        municipios=municipios,
+        min_res=min_residencias,
     )
 
 

@@ -137,6 +137,7 @@ class LogIngestao(Base):
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
     tipo_fato: Mapped[str] = mapped_column(String(20), nullable=False)
     fonte_arquivo: Mapped[str] = mapped_column(String(255), nullable=False)
+    descricao: Mapped[str | None] = mapped_column(String(255))
     fonte_aba: Mapped[str | None] = mapped_column(String(80))
     fonte_hash: Mapped[str] = mapped_column(String(64), nullable=False)
     competencia_id: Mapped[int | None] = mapped_column(ForeignKey("competencia.id"))

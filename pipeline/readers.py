@@ -125,11 +125,16 @@ def read_faturamento(path: Path) -> list[dict]:
 
 # ---------- CADASTRAMENTO ----------
 
-_CAD_COLS = {
-    "economias_residenciais_ativas": "economias_residenciais_ativas",
-    "economias_beneficiadas": "economias_beneficiadas_tspe",
-    "municipio": "municipio",
-}
+def _resolve_cad_col(col: str) -> str | None:
+    """Resolve a coluna canônica a partir do header normalizado.
+    Aceita variações como 'RESIDENCIAS'/'RESIDENCIAIS', 'ATIVA'/'ATIVAS'."""
+    if "municipio" in col:
+        return "municipio"
+    if "beneficiad" in col:
+        return "economias_beneficiadas_tspe"
+    if "residencia" in col and "ativ" in col:
+        return "economias_residenciais_ativas"
+    return None
 
 
 def read_cadastramento(path: Path) -> tuple[tuple[int, int], list[dict]]:
@@ -142,10 +147,9 @@ def read_cadastramento(path: Path) -> tuple[tuple[int, int], list[dict]]:
 
     col_map: dict[str, str] = {}
     for col in df.columns:
-        for pat, canon in _CAD_COLS.items():
-            if pat in col and canon not in col_map.values():
-                col_map[col] = canon
-                break
+        canon = _resolve_cad_col(col)
+        if canon and canon not in col_map.values():
+            col_map[col] = canon
 
     if len(set(col_map.values())) < 3:
         raise ValueError(f"Colunas obrigatórias ausentes. Header: {list(df.columns)}")

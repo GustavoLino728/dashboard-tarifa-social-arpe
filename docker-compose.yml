@@ -3,13 +3,13 @@ services:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-tarifa}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tarifa_social_dev}
-      POSTGRES_DB: ${POSTGRES_DB:-tarifa_social}
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER obrigatório no .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD obrigatório no .env}
+      POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB obrigatório no .env}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
-      - "${POSTGRES_PORT:-5432}:5432"
+      - "${POSTGRES_PORT:?POSTGRES_PORT obrigatório no .env}:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
@@ -23,9 +23,9 @@ services:
       db:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-tarifa}:${POSTGRES_PASSWORD:-tarifa_social_dev}@db:5432/${POSTGRES_DB:-tarifa_social}
-      UF_ALVO: PE
-      SERVICO_PADRAO: agua
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:?}:${POSTGRES_PASSWORD:?}@db:5432/${POSTGRES_DB:?}
+      UF_ALVO: ${UF_ALVO:?UF_ALVO obrigatório no .env}
+      SERVICO_PADRAO: ${SERVICO_PADRAO:?SERVICO_PADRAO obrigatório no .env}
     volumes:
       - ./seeds:/app/seeds
       - ./api/sql:/app/api/sql:ro
@@ -42,11 +42,12 @@ services:
       bootstrap:
         condition: service_completed_successfully
     environment:
-      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-tarifa}:${POSTGRES_PASSWORD:-tarifa_social_dev}@db:5432/${POSTGRES_DB:-tarifa_social}
-      CORS_ORIGINS: '["http://localhost:${WEB_PORT:-3000}"]'
-      SERVICO_PADRAO: agua
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:?}:${POSTGRES_PASSWORD:?}@db:5432/${POSTGRES_DB:?}
+      CORS_ORIGINS: ${CORS_ORIGINS:?CORS_ORIGINS obrigatório no .env}
+      SERVICO_PADRAO: ${SERVICO_PADRAO:?}
+      UF_ALVO: ${UF_ALVO:?}
     ports:
-      - "${API_PORT:-8000}:8000"
+      - "${API_PORT:?API_PORT obrigatório no .env}:8000"
     volumes:
       - ./api:/app/api:ro
       - ./pipeline:/app/pipeline:ro
@@ -70,9 +71,9 @@ services:
       db:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-tarifa}:${POSTGRES_PASSWORD:-tarifa_social_dev}@db:5432/${POSTGRES_DB:-tarifa_social}
-      UF_ALVO: PE
-      SERVICO_PADRAO: agua
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:?}:${POSTGRES_PASSWORD:?}@db:5432/${POSTGRES_DB:?}
+      UF_ALVO: ${UF_ALVO:?}
+      SERVICO_PADRAO: ${SERVICO_PADRAO:?}
     volumes:
       - ./data/input:/data/input:ro
       - ./seeds:/app/seeds:ro
@@ -80,20 +81,24 @@ services:
     entrypoint: ["python", "-m", "pipeline.cli", "ingest"]
     restart: "no"
 
-  # --- Frontend (descomente quando o Next.js existir em ./web) ---
-  # web:
-  #   build:
-  #     context: ./web
-  #     dockerfile: Dockerfile
-  #   profiles: ["web"]
-  #   depends_on:
-  #     api:
-  #       condition: service_healthy
-  #   environment:
-  #     NEXT_PUBLIC_API_URL: http://api:8000
-  #   ports:
-  #     - "${WEB_PORT:-3000}:3000"
-  #   restart: unless-stopped
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:?NEXT_PUBLIC_API_URL obrigatório no .env}
+    ports:
+      - "${WEB_PORT:?WEB_PORT obrigatório no .env}:3000"
+    volumes:
+      - ./web:/app
+      - web_node_modules:/app/node_modules
+      - web_next_cache:/app/.next
+    restart: unless-stopped
 
 volumes:
   postgres_data:
+  web_node_modules:
+  web_next_cache:

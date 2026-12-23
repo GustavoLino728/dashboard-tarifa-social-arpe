@@ -6,48 +6,36 @@ from . import readers, validators, loaders
 from .config import settings
 from .db import session_scope
 from .domain import resolver_concessionaria
-from .models import Concessionaria, Municipio, PerfilImovel, FatoCadastramento, Competencia
+from .models import Concessionaria, Municipio, PerfilImovel, FatoCadastramento, FatoFaturamento, Competencia
 
 
 def carregar_contexto(s: Session) -> dict:
     municipios = s.scalars(select(Municipio)).all()
     perfis = s.scalars(select(PerfilImovel)).all()
     concs = s.scalars(select(Concessionaria)).all()
-
-    municipios_por_norm = {m.nome_normalizado: m for m in municipios}
-    concs_por_nome = {c.nome: c for c in concs}
-    perfis_por_codigo = {p.codigo: p for p in perfis}
-
-    mapa_conc_explicito = {
-        m.nome_normalizado: c.nome
-        for m in municipios
-        for c in [concs_por_nome.get("AQUA Pernambuco")]  # placeholder; ajustar se municipio tem FK
-        if c is not None
-    }
-    # Se a tabela municipio tiver FK para concessionaria, o mapa é direto:
-    # mapa_conc_explicito = {m.nome_normalizado: m.concessionaria.nome for m in municipios if m.concessionaria}
-
     return {
-        "municipios_por_norm": municipios_por_norm,
-        "concs_por_nome": concs_por_nome,
-        "perfis_por_codigo": perfis_por_codigo,
-        "mapa_conc_explicito": mapa_conc_explicito,
+        "municipios_por_norm": {m.nome_normalizado: m for m in municipios},
+        "concs_por_id":       {c.id: c for c in concs},
+        "concs_por_nome":     {c.nome: c for c in concs},
+        "perfis_por_codigo":  {p.codigo: p for p in perfis},
     }
 
 
 def _resolver_municipio_e_conc(row: dict, ctx: dict) -> tuple[Municipio, Concessionaria]:
     mun = ctx["municipios_por_norm"][row["municipio_norm"]]
-    nome_conc = resolver_concessionaria(row["municipio_norm"], ctx["mapa_conc_explicito"])
-    conc = ctx["concs_por_nome"].get(nome_conc)
-    if not conc:
-        raise ValueError(f"Concessionária '{nome_conc}' não cadastrada no seed.")
+    if mun.concessionaria_agua_id is None:
+        raise ValueError(
+            f"Município '{mun.nome}' sem concessionária definida no seed."
+        )
+    conc = ctx["concs_por_id"][mun.concessionaria_agua_id]
     return mun, conc
 
-
-def processar_cadastramento(path: Path, s: Session) -> dict:
+def processar_cadastramento(path: Path, s: Session, descricao: str | None = None, force_competencia: tuple[int, int] | None = None) -> dict:
     ctx = carregar_contexto(s)
     fhash = readers.file_hash(path)
     competencia, linhas = readers.read_cadastramento(path)
+    if force_competencia is not None:
+        competencia = force_competencia
     ano, mes = competencia
     comp_row = loaders.get_or_create_competencia(s, ano, mes)
 
@@ -81,6 +69,7 @@ def processar_cadastramento(path: Path, s: Session) -> dict:
 
     log = loaders.registrar_log(
         s, tipo_fato="cadastramento", fonte_arquivo=path.name, fonte_aba="Sheet1",
+        descricao=descricao,
         fonte_hash=fhash, competencia_id=comp_row.id,
         lidas=lidas, carregadas=carregadas, rejeitadas=rejeitadas,
         status=status,
@@ -98,7 +87,7 @@ def processar_cadastramento(path: Path, s: Session) -> dict:
     }
 
 
-def processar_faturamento(path: Path, s: Session) -> dict:
+def processar_faturamento(path: Path, s: Session, descricao: str | None = None, force_competencia: tuple[int, int] | None = None) -> dict:
     ctx = carregar_contexto(s)
     fhash = readers.file_hash(path)
     linhas = readers.read_faturamento(path)
@@ -107,7 +96,7 @@ def processar_faturamento(path: Path, s: Session) -> dict:
                 "carregadas": 0, "rejeitadas": 0, "competencia_id": None,
                 "log_id": None, "mensagem_erro": "arquivo sem linhas válidas"}
 
-    competencia = linhas[0]["competencia"]
+    competencia = force_competencia if force_competencia is not None else linhas[0]["competencia"]
     comp_row = loaders.get_or_create_competencia(s, *competencia)
 
     lidas = len(linhas)
@@ -142,6 +131,7 @@ def processar_faturamento(path: Path, s: Session) -> dict:
 
     log = loaders.registrar_log(
         s, tipo_fato="faturamento", fonte_arquivo=path.name, fonte_aba="Sheet1",
+        descricao=descricao,
         fonte_hash=fhash, competencia_id=comp_row.id,
         lidas=lidas, carregadas=carregadas, rejeitadas=rejeitadas,
         status=status,
@@ -186,17 +176,32 @@ def reconciliar_por_competencia(s: Session, competencia_id: int) -> dict:
     return {"so_cadastramento": len(so_cad), "so_faturamento": len(so_fat)}
 
 
-def ingerir(cadastramento: Path | None, faturamento: Path | None) -> list[dict]:
+def ingerir(
+    cadastramento: Path | None,
+    faturamento: Path | None,
+    descricao_cadastramento: str | None = None,
+    descricao_faturamento: str | None = None,
+    competencia_cadastramento: tuple[int, int] | None = None,
+    competencia_faturamento: tuple[int, int] | None = None,
+) -> list[dict]:
     resultados: list[dict] = []
     with session_scope() as s:
         comp_ids: set[int] = set()
         if cadastramento:
-            r = processar_cadastramento(cadastramento, s)
+            r = processar_cadastramento(
+                cadastramento, s,
+                descricao=descricao_cadastramento,
+                force_competencia=competencia_cadastramento,
+            )
             resultados.append(r)
             if r.get("competencia_id"):
                 comp_ids.add(r["competencia_id"])
         if faturamento:
-            r = processar_faturamento(faturamento, s)
+            r = processar_faturamento(
+                faturamento, s,
+                descricao=descricao_faturamento,
+                force_competencia=competencia_faturamento,
+            )
             resultados.append(r)
             if r.get("competencia_id"):
                 comp_ids.add(r["competencia_id"])
@@ -204,9 +209,7 @@ def ingerir(cadastramento: Path | None, faturamento: Path | None) -> list[dict]:
             for cid in comp_ids:
                 rec = reconciliar_por_competencia(s, cid)
                 resultados.append({
-                    "tipo": "reconciliacao",
-                    "status": "sucesso",
-                    "competencia_id": cid,
-                    **rec,
+                    "tipo": "reconciliacao", "status": "sucesso",
+                    "competencia_id": cid, **rec,
                 })
     return resultados

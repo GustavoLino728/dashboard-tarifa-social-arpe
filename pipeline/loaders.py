@@ -103,13 +103,16 @@ def upsert_faturamento(s: Session, rows: list[dict]) -> tuple[int, int]:
     return carregadas, rejeitadas
 
 
-def registrar_log(s: Session, *, tipo_fato: str, fonte_arquivo: str, fonte_aba: str | None,
-                  fonte_hash: str, competencia_id: int | None,
-                  lidas: int, carregadas: int, rejeitadas: int,
-                  status: str, mensagem: str | None = None) -> LogIngestao:
+def registrar_log(s: Session, *, tipo_fato: str, fonte_arquivo: str,
+                  fonte_aba: str | None, fonte_hash: str,
+                  competencia_id: int | None, lidas: int, carregadas: int,
+                  rejeitadas: int, status: str,
+                  mensagem: str | None = None,
+                  descricao: str | None = None) -> LogIngestao:
     log = LogIngestao(
         tipo_fato=tipo_fato,
         fonte_arquivo=fonte_arquivo,
+        descricao=descricao,
         fonte_aba=fonte_aba,
         fonte_hash=fonte_hash,
         competencia_id=competencia_id,
